@@ -1,0 +1,413 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"id": "reglass.liquidglass",
+	"name": "ReGlass",
+	"version": "1.1.0",
+	"developer": "ReGlass GD Port",
+	"description": "Liquid Glass UI for Geometry Dash: blur, refraction, fresnel and glare on every button, slider, popup, panel and the main menu.",
+	"tags": [
+		"interface",
+		"customization"
+	],
+	"dependencies": {
+		"geode.node-ids": ">=1.23.3"
+	},
+	"settings": {
+		"title-general": {
+			"type": "title",
+			"name": "General"
+		},
+		"enable-redesign": {
+			"type": "bool",
+			"name": "ReGlass Redesign",
+			"description": "Master switch. When off, the vanilla Geometry Dash UI is shown.",
+			"default": true
+		},
+		"buttons": {
+			"type": "bool",
+			"name": "Buttons",
+			"description": "Liquid glass for text buttons (OK, Cancel, Play...).",
+			"default": true,
+			"enable-if": "enable-redesign"
+		},
+		"sliders": {
+			"type": "bool",
+			"name": "Sliders",
+			"description": "Liquid glass for slider tracks and thumbs.",
+			"default": true,
+			"enable-if": "enable-redesign"
+		},
+		"dock": {
+			"type": "bool",
+			"name": "Menu Dock",
+			"description": "Glass bar behind the main menu bottom buttons (the 'hotbar').",
+			"default": true,
+			"enable-if": "enable-redesign"
+		},
+		"containers": {
+			"type": "bool",
+			"name": "Containers",
+			"description": "Liquid glass for popups and containers (settings, alerts, mod pages...).",
+			"default": true,
+			"enable-if": "enable-redesign"
+		},
+		"all-ui": {
+			"type": "bool",
+			"name": "All UI",
+			"description": "Applies the glass to every 9-slice panel / button / input of the game (profile, lists, level pages, pause menu, other mods...), not only to popups.",
+			"default": true,
+			"enable-if": "enable-redesign"
+		},
+		"text-panels": {
+			"type": "bool",
+			"name": "Container Text Panels",
+			"description": "Glass for the inner panels of a popup (text areas, lists).",
+			"default": true,
+			"enable-if": "enable-redesign"
+		},
+		"cancel-screen-darkening": {
+			"type": "bool",
+			"name": "Cancel Screen Darkening",
+			"description": "Removes the dark overlay behind popups so the glass can refract the real background.",
+			"default": true,
+			"enable-if": "enable-redesign"
+		},
+		"title-appearance": {
+			"type": "title",
+			"name": "Appearance"
+		},
+		"tint-color": {
+			"type": "color",
+			"name": "Tint Color",
+			"description": "Color mixed into the glass (used together with Tint Alpha).",
+			"default": [
+				0,
+				0,
+				0
+			],
+			"enable-if": "enable-redesign"
+		},
+		"tint-alpha": {
+			"type": "float",
+			"name": "Tint Alpha",
+			"description": "How much the tint color covers the glass.",
+			"default": 0.1,
+			"min": 0.0,
+			"max": 1.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"blur-radius": {
+			"type": "int",
+			"name": "Blur Radius",
+			"description": "Blur of whatever is behind buttons, sliders and the dock (px at 1080p).",
+			"default": 8,
+			"min": 0,
+			"max": 32,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"button-roundness": {
+			"type": "float",
+			"name": "Button Roundness",
+			"description": "0 = square corners, 1 = full pill shape.",
+			"default": 1.0,
+			"min": 0.0,
+			"max": 1.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"title-containers": {
+			"type": "title",
+			"name": "Containers"
+		},
+		"panel-corner-radius": {
+			"type": "float",
+			"name": "Corner Radius",
+			"description": "Corner radius of popups and containers.",
+			"default": 18.0,
+			"min": 0.0,
+			"max": 40.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"panel-blur-radius": {
+			"type": "int",
+			"name": "Blur Radius",
+			"description": "Blur behind popups and containers (px at 1080p).",
+			"default": 14,
+			"min": 0,
+			"max": 32,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"panel-tint-alpha": {
+			"type": "float",
+			"name": "Tint Alpha",
+			"description": "Tint strength of popups. Higher values make text easier to read.",
+			"default": 0.3,
+			"min": 0.0,
+			"max": 1.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"title-shadow": {
+			"type": "title",
+			"name": "Shadow"
+		},
+		"shadow-expand": {
+			"type": "float",
+			"name": "Shadow Expand",
+			"description": "How far the soft shadow spreads.",
+			"default": 18.2,
+			"min": 0.0,
+			"max": 100.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"shadow-factor": {
+			"type": "float",
+			"name": "Shadow Factor",
+			"description": "Shadow strength. 0 disables the shadow.",
+			"default": 0.208,
+			"min": 0.0,
+			"max": 1.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"shadow-offset-x": {
+			"type": "float",
+			"name": "Shadow Offset X",
+			"description": "Horizontal shadow offset.",
+			"default": 0.0,
+			"min": -10.0,
+			"max": 10.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"shadow-offset-y": {
+			"type": "float",
+			"name": "Shadow Offset Y",
+			"description": "Vertical shadow offset (positive = below the widget).",
+			"default": 2.0,
+			"min": -10.0,
+			"max": 10.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"title-refraction": {
+			"type": "title",
+			"name": "Refraction"
+		},
+		"ref-thickness": {
+			"type": "float",
+			"name": "Refraction Thickness",
+			"description": "Width of the refracting edge of the glass.",
+			"default": 13.15,
+			"min": 0.0,
+			"max": 60.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"ref-factor": {
+			"type": "float",
+			"name": "Refraction Factor",
+			"description": "Refractive index of the glass (1 = no bending).",
+			"default": 1.4,
+			"min": 1.0,
+			"max": 2.5,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"ref-dispersion": {
+			"type": "float",
+			"name": "Dispersion",
+			"description": "Chromatic dispersion (rainbow fringes) on the edge.",
+			"default": 7.0,
+			"min": 0.0,
+			"max": 20.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"fresnel-range": {
+			"type": "float",
+			"name": "Fresnel Range",
+			"description": "Width of the bright rim on the edge.",
+			"default": 39.71,
+			"min": 0.0,
+			"max": 60.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"fresnel-hardness": {
+			"type": "float",
+			"name": "Fresnel Hardness",
+			"description": "Sharpness of the bright rim.",
+			"default": 20.0,
+			"min": 0.0,
+			"max": 100.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"fresnel-factor": {
+			"type": "float",
+			"name": "Fresnel Factor",
+			"description": "Strength of the bright rim.",
+			"default": 20.0,
+			"min": 0.0,
+			"max": 100.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"title-glare": {
+			"type": "title",
+			"name": "Glare"
+		},
+		"glare-range": {
+			"type": "float",
+			"name": "Glare Range",
+			"description": "Width of the glare on the edge.",
+			"default": 30.0,
+			"min": 0.0,
+			"max": 60.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"glare-factor": {
+			"type": "float",
+			"name": "Glare Factor",
+			"description": "Strength of the glare.",
+			"default": 90.0,
+			"min": 0.0,
+			"max": 100.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"title-interactions": {
+			"type": "title",
+			"name": "Interactions"
+		},
+		"hover-scale": {
+			"type": "float",
+			"name": "Hover Scale (px)",
+			"description": "How much a widget grows when the mouse is over it.",
+			"default": 1.53,
+			"min": 0.0,
+			"max": 6.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"press-flex": {
+			"type": "float",
+			"name": "Press Flex (px)",
+			"description": "How much a widget flexes while it is pressed.",
+			"default": 2.5,
+			"min": 0.0,
+			"max": 8.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"press-rim-width": {
+			"type": "float",
+			"name": "Press Rim Width (px)",
+			"description": "Width of the rim light while pressed.",
+			"default": 2.04,
+			"min": 0.0,
+			"max": 6.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"press-light-strength": {
+			"type": "float",
+			"name": "Press Light Strength",
+			"description": "Strength of the light while pressed.",
+			"default": 0.75,
+			"min": 0.0,
+			"max": 1.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"press-response-speed": {
+			"type": "float",
+			"name": "Press Response Speed",
+			"description": "How fast hover / press animations react.",
+			"default": 1.6,
+			"min": 0.0,
+			"max": 4.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		},
+		"title-debug": {
+			"type": "title",
+			"name": "Debug"
+		},
+		"pixelated-grid": {
+			"type": "bool",
+			"name": "Pixelated Grid",
+			"description": "Pixelates the glass (blocky refraction).",
+			"default": false,
+			"enable-if": "enable-redesign"
+		},
+		"grid-size": {
+			"type": "float",
+			"name": "Grid Size",
+			"description": "Size of the pixel blocks when Pixelated Grid is on.",
+			"default": 8.0,
+			"min": 1.0,
+			"max": 32.0,
+			"control": {
+				"slider": true
+			},
+			"enable-if": "enable-redesign"
+		}
+	}
+}
