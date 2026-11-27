@@ -539,7 +539,7 @@ void main() {
     // (stale press state = the glass stops reacting / falls back to the default look).
     CCMenuItem* GlassNode::findItem() const {
         int depth = 0;
-        for (CCNode* p = this->getParent(); p && depth < 8; p = p->getParent(), ++depth) {
+        for (CCNode* p = const_cast<GlassNode*>(this)->getParent(); p && depth < 8; p = p->getParent(), ++depth) {
             if (auto item = typeinfo_cast<CCMenuItem*>(p)) return item;
         }
         return nullptr;
